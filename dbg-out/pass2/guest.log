@@ -1,0 +1,21 @@
+The target architecture is set to "riscv:rv64".
+0x0000000000001000 in ?? ()
+add symbol table from file "obj/__user_hello.out"
+Breakpoint 1 at 0x800132: file user/libs/syscall.c, line 9.
+
+[A] 停到 ecall 之前
+
+Breakpoint 1, 0x0000000000800132 in do_syscall (num=30, a1=72, a2=0, a3=0, a4=0, a5=0) at user/libs/syscall.c:9
+9	    asm volatile (
+PC = $1 = 0x800132
+Breakpoint 2 at 0xffffffffc0200ee6: file kern/trap/trapentry.S, line 130.
+Breakpoint 3 at 0x800136: file user/libs/syscall.c, line 9.
+
+[B] 停到 sret 之前
+
+Breakpoint 2, __trapret () at kern/trap/trapentry.S:130
+130	    sret
+PC = $2 = 0xffffffffc0200ee6
+
+[完成] 客户机侧两点已记录；"回到用户态"那一点由 PASS 1 的 C 精确给出
+[Inferior 1 (process 1) detached]

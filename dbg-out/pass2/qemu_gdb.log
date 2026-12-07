@@ -1,0 +1,178 @@
+Reading symbols from qemu-system-riscv64...
+(No debugging symbols found in qemu-system-riscv64)
+Breakpoint 1 at 0x841020
+Breakpoint 2 at 0x84f9af
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff5c046c0 (LWP 991)]
+[New Thread 0x7fffb15ff6c0 (LWP 992)]
+[Switching to Thread 0x7fffb15ff6c0 (LWP 992)]
+
+===== [QEMU] riscv_cpu_do_interrupt  第 1 次命中 =====
+#0  0x0000555555d95020 in riscv_cpu_do_interrupt ()
+#1  0x0000555555d4dee1 in ?? ()
+#2  0x0000555555d4e1b3 in ?? ()
+#3  0x0000555555d4e27f in cpu_exec ()
+#4  0x0000555555d6620f in ?? ()
+#5  0x000055555605b58a in ?? ()
+---- x/8i $pc ----
+=> 0x555555d95020 <riscv_cpu_do_interrupt>:	endbr64
+   0x555555d95024 <riscv_cpu_do_interrupt+4>:	push   %rbp
+   0x555555d95025 <riscv_cpu_do_interrupt+5>:	lea    0x33cab7(%rip),%rsi        # 0x5555560d1ae3
+   0x555555d9502c <riscv_cpu_do_interrupt+12>:	lea    0x47910d(%rip),%r8        # 0x55555620e140
+   0x555555d95033 <riscv_cpu_do_interrupt+19>:	mov    $0x3d,%ecx
+   0x555555d95038 <riscv_cpu_do_interrupt+24>:	lea    0x339ade(%rip),%rdx        # 0x5555560ceb1d
+   0x555555d9503f <riscv_cpu_do_interrupt+31>:	mov    %rsp,%rbp
+   0x555555d95042 <riscv_cpu_do_interrupt+34>:	push   %r15
+
+===== [QEMU] riscv_cpu_do_interrupt  第 2 次命中 =====
+#0  0x0000555555d95020 in riscv_cpu_do_interrupt ()
+#1  0x0000555555d4dee1 in ?? ()
+#2  0x0000555555d4e1b3 in ?? ()
+#3  0x0000555555d4e27f in cpu_exec ()
+#4  0x0000555555d6620f in ?? ()
+#5  0x000055555605b58a in ?? ()
+---- x/8i $pc ----
+=> 0x555555d95020 <riscv_cpu_do_interrupt>:	endbr64
+   0x555555d95024 <riscv_cpu_do_interrupt+4>:	push   %rbp
+   0x555555d95025 <riscv_cpu_do_interrupt+5>:	lea    0x33cab7(%rip),%rsi        # 0x5555560d1ae3
+   0x555555d9502c <riscv_cpu_do_interrupt+12>:	lea    0x47910d(%rip),%r8        # 0x55555620e140
+   0x555555d95033 <riscv_cpu_do_interrupt+19>:	mov    $0x3d,%ecx
+   0x555555d95038 <riscv_cpu_do_interrupt+24>:	lea    0x339ade(%rip),%rdx        # 0x5555560ceb1d
+   0x555555d9503f <riscv_cpu_do_interrupt+31>:	mov    %rsp,%rbp
+   0x555555d95042 <riscv_cpu_do_interrupt+34>:	push   %r15
+
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000087e00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+DTB Init
+HartID: 0
+DTB Address: 0x87e00000
+Physical Memory from DTB:
+  Base: 0x0[qemu] 累计 riscv_cpu_do_interrupt = 100
+000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+(T[qemu] 累计 riscv_cpu_do_interrupt = 200
+HU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc0205eb2[qemu] 累计 riscv_cpu_do_interrupt = 300
+ (virtual)
+  edata  0xc02932f0 (virtual)
+  end    0xc02977a8 (virtual)
+Kernel executable memory foot[qemu] 累计 riscv_cpu_do_interrupt = 400
+print: 606KB
+memory management: default_pmm_manager
+check_alloc_page() succeeded!
+check_pgdir() succ[qemu] 累计 riscv_cpu_do_interrupt = 500
+eeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct()[qemu] 累计 riscv_cpu_do_interrupt = 600
+ succeeded!
+check_vmm() succeeded.
+idleproc pid = 0, name = "idle"
+initproc pid = 1, name = "init"
+[qemu] 累计 riscv_cpu_do_interrupt = 700
+++ setup timer interrupts
+
+===== [QEMU] helper_sret  第 1 次命中 =====
+#0  0x0000555555da39af in helper_sret ()
+#1  0x00007fffb9b8db1d in code_gen_buffer ()
+#2  0x0000555555d4d126 in ?? ()
+#3  0x0000555555d4d95e in ?? ()
+#4  0x0000555555d4e1b3 in ?? ()
+#5  0x0000555555d4e27f in cpu_exec ()
+---- x/8i $pc ----
+=> 0x555555da39af <helper_sret+15>:	mov    %rdi,%rbx
+   0x555555da39b2 <helper_sret+18>:	sub    $0x10,%rsp
+   0x555555da39b6 <helper_sret+22>:	mov    0x13d0(%rdi),%r13
+   0x555555da39bd <helper_sret+29>:	test   %r13,%r13
+   0x555555da39c0 <helper_sret+32>:	je     0x555555da3bed <helper_sret+589>
+   0x555555da39c6 <helper_sret+38>:	mov    0x1394(%rdi),%ecx
+   0x555555da39cc <helper_sret+44>:	mov    0x1468(%rdi),%rax
+   0x555555da39d3 <helper_sret+51>:	mov    0x1380(%rdi),%rdi
+
+===== [QEMU] helper_sret  第 2 次命中 =====
+#0  0x0000555555da39af in helper_sret ()
+#1  0x00007fffb9b8db1d in code_gen_buffer ()
+#2  0x0000555555d4d126 in ?? ()
+#3  0x0000555555d4d95e in ?? ()
+#4  0x0000555555d4e1b3 in ?? ()
+#5  0x0000555555d4e27f in cpu_exec ()
+---- x/8i $pc ----
+=> 0x555555da39af <helper_sret+15>:	mov    %rdi,%rbx
+   0x555555da39b2 <helper_sret+18>:	sub    $0x10,%rsp
+   0x555555da39b6 <helper_sret+22>:	mov    0x13d0(%rdi),%r13
+   0x555555da39bd <helper_sret+29>:	test   %r13,%r13
+   0x555555da39c0 <helper_sret+32>:	je     0x555555da3bed <helper_sret+589>
+   0x555555da39c6 <helper_sret+38>:	mov    0x1394(%rdi),%ecx
+   0x555555da39cc <helper_sret+44>:	mov    0x1468(%rdi),%rax
+   0x555555da39d3 <helper_sret+51>:	mov    0x1380(%rdi),%rdi
+kernel_execve: pid = 2, name = "hello".
+Hel[qemu] 累计 riscv_cpu_do_interrupt = 800
+l
