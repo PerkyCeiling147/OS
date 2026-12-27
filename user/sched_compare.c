@@ -1,78 +1,45 @@
 #include <ulib.h>
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
 #define JOBS 3
 
-static int pids[JOBS];
-static int estimates[JOBS] = {300, 100, 200};
-static unsigned int starts[JOBS];
-static unsigned int finishes[JOBS];
-static int statuses[JOBS];
-
-static void
-run_job(unsigned int work)
+static void run_batch(int batch, const unsigned int work[JOBS])
 {
-    volatile unsigned int sink = 0;
-    for (unsigned int i = 0; i < work * 4000U; i++)
-    {
-        sink += i ^ (i >> 3);
-    }
-    (void)sink;
-}
-
-static void
-run_child(int index)
-{
-    /*
-     * For the challenge SJF class, lab6_priority is the estimated service
-     * time. Yield once so the new estimate can be seen by the run queue.
-     */
-    lab6_setpriority(estimates[index]);
-    yield();
-
-    starts[index] = gettime_msec();
-    run_job(estimates[index]);
-    finishes[index] = gettime_msec();
-    exit(estimates[index]);
-}
-
-int
-main(void)
-{
-    unsigned int origin = gettime_msec();
-    memset(pids, 0, sizeof(pids));
-    memset(statuses, 0, sizeof(statuses));
-
-    for (int i = 0; i < JOBS; i++)
-    {
+    int pids[JOBS];
+    for (int i = 0; i < JOBS; ++i) {
+        unsigned int arrival = gettime_msec();
         pids[i] = fork();
-        if (pids[i] == 0)
-        {
-            run_child(i);
-        }
-        if (pids[i] < 0)
-        {
+        if (pids[i] < 0) {
             panic("fork failed\n");
         }
+        if (pids[i] == 0) {
+            // Register the estimate before competing for the CPU burst.
+            lab6_setpriority(work[i]);
+            yield();
+            unsigned int start = gettime_msec();
+            volatile unsigned int sum = 0;
+            for (unsigned int j = 0; j < work[i] * 100000U; ++j) {
+                sum += j ^ (j >> 3);
+            }
+            unsigned int end = gettime_msec();
+            cprintf("batch %d job %d work %d arrival %d start %d end %d response %d turnaround %d\n",
+                    batch, i + 1, work[i], arrival, start, end, start - arrival, end - arrival);
+            exit(0);
+        }
     }
+    for (int i = 0; i < JOBS; ++i) {
+        int status;
+        if (waitpid(pids[i], &status) != 0 || status != 0) {
+            panic("job failed\n");
+        }
+    }
+}
 
-    for (int i = 0; i < JOBS; i++)
-    {
-        waitpid(pids[i], &statuses[i]);
-    }
-
-    cprintf("job estimate begin end turnaround response\n");
-    for (int i = 0; i < JOBS; i++)
-    {
-        cprintf("%d %d %d %d %d %d\n",
-                i + 1,
-                estimates[i],
-                starts[i] - origin,
-                finishes[i] - origin,
-                finishes[i] - starts[i],
-                starts[i] - origin);
-    }
+int main(void)
+{
+    const unsigned int mixed[] = {300, 100, 200};
+    const unsigned int tied[] = {200, 200, 200};
+    run_batch(1, mixed);
+    run_batch(2, tied);
     return 0;
 }
